@@ -1,35 +1,30 @@
-WINDOW STASH 0.2.0 — VALIDATION
-===============================
-Input: user's Window-Stash-0.1.0(1).zip, matching the previous release.
-Release build: Mozilla WebExtension v2, Firefox 140+ manifest minimum.
+WINDOW STASH 0.2.2 (PUBLIC) AND 0.2.1.999 (PERSONAL)
+VALIDATION OF THE SHARED 0.2.1 FUNCTIONAL CODEBASE
 
-Automated:
-- TypeScript/Vue type check: passed.
-- Inherited upstream unit suite: 573 passed (initial concurrent run had an
-  upstream timing-sensitive timeout; rerun passed).
-- Window order and service tests: 8 passed, including a 40-window simulated
-  environment. A native tab close scans only its own window, deliberate stash
-  closure updates only that window's counter, locking updates only that
-  window's lock icon, focus changes and ordinary discarding do not scan.
-- web-ext lint: zero errors across all three add-ons. Both companions have
-  zero warnings. Main has one existing Vue runtime-dom innerHTML static
-  analysis warning (not the removed manifest property).
-- Real Firefox 156.0: installation, ordering, reopening, duplicate URL
-  identity, deletion/recovery, lock state, master/window separation, sidebar
-  controls, ordinary native close deletion, stash-all-others, native counter
-  rendering, hidden guard creation/removal/recreation and opt-in/out.
-- Firefox 156.0 BiDi confirmed the native beforeunload warning was opened.
-  Native Cancel preserved original window and real tabs. Explicit return
-  re-hid the guard. Automatic focus-return was not demonstrated in the
-  headless test, so manual return is available. Closing the window preserves
-  all associated saved entries in Master Tab Stash.
-- Firefox Developer Edition 163.0b7 persistent-profile restart: all three
-  lock modes, order and saved counts, hidden guard recreation/reuse without
-  duplicate guards. Real restart needs a signed extension in ordinary Firefox.
-- Full native toolbar appearance/placement and actual RAM/latency on the
-  user's 30–40-window production browser remain local acceptance tests; the
-  40-window test measured API scope, not real desktop resource consumption.
+- Production build succeeded; TypeScript check passed.
+- 11 custom Node tests passed, including 300-entry order, 40-window scoped
+  query, manual counter close, recovery on missing/corrupt primary, future
+  version snapshot rotation, unknown schema refusal, failed write/readback.
+- Firefox 156 disposable-profile integration: native blue collapsed counter
+  at end, count transitions, removal at zero, manual close recreation with
+  unchanged saved records, discarded helper with protection off, native
+  window-close cancel and closed-window stash preservation passed.
+- Firefox Developer Edition 163 persistent-profile integration: installed
+  0.2.0 then upgraded in place to 0.2.1, exact pre-update state verified
+  against stored backup and export, main ID/entries/locks preserved, then
+  restarted successfully in all three lock modes. Signed AMO distribution
+  and actual automatic update service were not tested; the upgrade used
+  local package installation in a disposable Developer Edition profile.
+- A final small change refuses unknown newer storage schemas; the Node
+  regression suite was rerun and passed; the browser integration tests
+  above were run just before that change.
+- web-ext lint: zero errors, one upstream Vue runtime innerHTML warning.
+- Window Lock 0.2.0 included unchanged. Old count companion not included.
+- No measurement of resource usage on a production 300+ tab session.
 
-Known constraints: Firefox controls the beforeunload dialog and badge
-geometry. Whole-browser quit or other browser paths may bypass warnings.
-Unsigned packages; no Mozilla acceptance or signing claimed.
+Version-only packaging verification: both submitted packages passed ZIP
+integrity checks. Their executable assets are byte-identical to the tested
+0.2.1 build except manifest.json. Each matching source archive contains
+the corresponding manifest and build instructions. Actual AMO signature,
+publication, automatic update delivery and user-profile behavior have not
+been independently tested for these version-only packages.
