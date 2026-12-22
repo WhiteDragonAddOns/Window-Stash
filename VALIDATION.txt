@@ -1,0 +1,35 @@
+WINDOW STASH 0.2.0 — VALIDATION
+===============================
+Input: user's Window-Stash-0.1.0(1).zip, matching the previous release.
+Release build: Mozilla WebExtension v2, Firefox 140+ manifest minimum.
+
+Automated:
+- TypeScript/Vue type check: passed.
+- Inherited upstream unit suite: 573 passed (initial concurrent run had an
+  upstream timing-sensitive timeout; rerun passed).
+- Window order and service tests: 8 passed, including a 40-window simulated
+  environment. A native tab close scans only its own window, deliberate stash
+  closure updates only that window's counter, locking updates only that
+  window's lock icon, focus changes and ordinary discarding do not scan.
+- web-ext lint: zero errors across all three add-ons. Both companions have
+  zero warnings. Main has one existing Vue runtime-dom innerHTML static
+  analysis warning (not the removed manifest property).
+- Real Firefox 156.0: installation, ordering, reopening, duplicate URL
+  identity, deletion/recovery, lock state, master/window separation, sidebar
+  controls, ordinary native close deletion, stash-all-others, native counter
+  rendering, hidden guard creation/removal/recreation and opt-in/out.
+- Firefox 156.0 BiDi confirmed the native beforeunload warning was opened.
+  Native Cancel preserved original window and real tabs. Explicit return
+  re-hid the guard. Automatic focus-return was not demonstrated in the
+  headless test, so manual return is available. Closing the window preserves
+  all associated saved entries in Master Tab Stash.
+- Firefox Developer Edition 163.0b7 persistent-profile restart: all three
+  lock modes, order and saved counts, hidden guard recreation/reuse without
+  duplicate guards. Real restart needs a signed extension in ordinary Firefox.
+- Full native toolbar appearance/placement and actual RAM/latency on the
+  user's 30–40-window production browser remain local acceptance tests; the
+  40-window test measured API scope, not real desktop resource consumption.
+
+Known constraints: Firefox controls the beforeunload dialog and badge
+geometry. Whole-browser quit or other browser paths may bypass warnings.
+Unsigned packages; no Mozilla acceptance or signing claimed.
