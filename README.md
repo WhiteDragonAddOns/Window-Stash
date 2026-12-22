@@ -5,12 +5,12 @@ Firefox window-based tab management and memory optimization, derived from [Tab S
 ## Current source releases
 
 | Component | Version | Source |
-| --- | --- | --- |
-| Window Stash (public) | 0.2.2 | [Source ZIP](window-stash-source-0.2.2.zip) |
-| Window Stash (personal/unlisted) | 0.2.1.999 | [Source ZIP](window-stash-private-source-0.2.1.999.zip) |
+|---|---|---|
+| Window Stash (public) | 0.2.4 | [Source ZIP](window-stash-source-0.2.4.zip) |
+| Window Stash (personal/unlisted) | 0.2.3.999 | [Source ZIP](window-stash-private-source-0.2.3.999.zip) |
 | Window Lock (optional companion) | 0.2.0 | [Source ZIP](window-lock-source-0.2.0.zip) |
 
-The two current Window Stash builds share the same tested 0.2.1 codebase and extension ID; only the Firefox manifest version differs. They have been submitted to Mozilla for review. Publication and signing are not guaranteed until approved.
+The two current Window Stash builds share the same tested 0.2.4 codebase and extension ID. Older source versions remain available in this repository. Publication and signing are subject to Mozilla approval.
 
 ## Features
 
